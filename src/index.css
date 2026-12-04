@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  /* Precision botanical range sliders */
+  input[type="range"].agro-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    height: 22px;
+  }
+
+  input[type="range"].agro-slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: #d5dfd7;
+  }
+
+  input[type="range"].agro-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #246137;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(24, 58, 34, 0.28);
+    margin-top: -6px;
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+  }
+
+  input[type="range"].agro-slider:hover::-webkit-slider-thumb {
+    background: #1b4d2b;
+    transform: scale(1.12);
+  }
+
+  input[type="range"].agro-slider:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid #246137;
+    outline-offset: 2px;
+  }
+
+  input[type="range"].agro-slider::-moz-range-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: #d5dfd7;
+  }
+
+  input[type="range"].agro-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: #246137;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(24, 58, 34, 0.28);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+  }
+}
+
+/* Native CSS Micro-Animations */
+@keyframes agroShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  88% { transform: translateX(2px); }
+}
+
+@keyframes agroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes agroPop {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.anim-shake {
+  animation: agroShake 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-fade-up {
+  animation: agroFadeUp 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-pop {
+  animation: agroPop 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ph-needle {
+  transition: left 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.input-invalid {
+  border-color: #d9534f !important;
+  background-color: #fff8f7 !important;
+  color: #8b1e1e !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .anim-shake,
+  .anim-fade-up,
+  .anim-pop {
+    animation: none !important;
+  }
+  .ph-needle {
+    transition: none !important;
+  }
+}
